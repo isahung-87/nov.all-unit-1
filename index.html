@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ichiro Suzuki: Hall of Fame - Listening Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f0fdf4; /* Light Green background */
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Flip Card Styles */
+        .perspective {
+            perspective: 1000px;
+        }
+        
+        /* Container style adjustments for stacking context */
+        .flip-card {
+            background-color: transparent;
+            position: relative;
+            z-index: 1; /* Default layer */
+            /* When removing .flipped (un-flipping), delay z-index drop until animation finishes (0.6s) */
+            transition: z-index 0s linear 0.6s; 
+        }
+
+        /* When card is flipped, bring it to the very front instantly */
+        .flip-card.flipped {
+            z-index: 50; 
+            transition: z-index 0s linear 0s; /* Change z-index instantly when clicking */
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transform-origin: center center;
+        }
+        /* RotateY ensures horizontal flip (Left/Right) */
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari */
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem; /* Added padding to prevent text touching edges */
+        }
+        .flip-card-front {
+            background-color: white;
+            color: #15803d; /* Green-700 */
+            border: 2px solid #bbf7d0;
+            z-index: 2;
+        }
+        .flip-card-back {
+            background-color: #15803d;
+            color: white;
+            transform: rotateY(180deg);
+            z-index: 1;
+        }
+
+        /* Custom Audio Player Animation */
+        .playing-wave span {
+            display: inline-block;
+            width: 3px;
+            height: 10px;
+            background-color: white;
+            margin: 0 1px;
+            animation: wave 1s infinite ease-in-out;
+        }
+        .playing-wave span:nth-child(1) { animation-delay: 0.0s; }
+        .playing-wave span:nth-child(2) { animation-delay: 0.1s; }
+        .playing-wave span:nth-child(3) { animation-delay: 0.2s; }
+        .playing-wave span:nth-child(4) { animation-delay: 0.3s; }
+        .playing-wave span:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0%, 100% { height: 5px; }
+            50% { height: 15px; }
+        }
+
+        .correct-anim {
+            animation: bounce 0.5s;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-green-600 to-emerald-800 text-white p-6 shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-10 transform translate-x-10 -translate-y-10">
+            <i class="fas fa-baseball-ball text-9xl"></i>
+        </div>
+        <div class="max-w-4xl mx-auto relative z-10 text-center md:text-left">
+            <div class="flex flex-col md:flex-row items-center gap-4">
+                <div class="bg-white text-green-700 rounded-full w-16 h-16 flex items-center justify-center shadow-lg flex-shrink-0">
+                    <i class="fas fa-headphones-alt text-3xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold mb-2">Ichiro Suzuki: Hall of Fame</h1>
+                    <p class="text-green-100 text-lg">Listening Practice & Interactive Quiz</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 md:p-6 space-y-12">
+
+        <!-- Part 1: Vocabulary Cards -->
+        <section id="vocabulary">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</div>
+                <h2 class="text-2xl font-bold text-gray-800">Vocabulary Preview <span class="text-sm font-normal text-gray-500 ml-2">(Click <i class="fas fa-volume-up mx-1"></i> to listen, click card to flip)</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- Card 1 -->
+                <div class="flip-card h-56 perspective select-none" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative">
+                            <div class="mb-2">
+                                <h3 class="text-2xl font-bold">induct</h3>
+                                <p class="text-sm text-gray-500 mt-1">(v.)</p>
+                            </div>
+                            <button onclick="playWord('induct', event)" class="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-100 hover:scale-110 transition-all z-10 shadow-sm border border-green-100" title="Listen">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-bold text-xl mb-2">使...正式就任</p>
+                            <p class="text-sm text-green-100 leading-relaxed">To officially accept someone into a group.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flip-card h-56 perspective select-none" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative">
+                            <div class="mb-2">
+                                <h3 class="text-2xl font-bold">standout</h3>
+                                <p class="text-sm text-gray-500 mt-1">(adj.)</p>
+                            </div>
+                            <button onclick="playWord('standout', event)" class="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-100 hover:scale-110 transition-all z-10 shadow-sm border border-green-100" title="Listen">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-bold text-xl mb-2">傑出的</p>
+                            <p class="text-sm text-green-100 leading-relaxed">Much better than others; excellent.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flip-card h-56 perspective select-none" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative">
+                            <div class="mb-2">
+                                <h3 class="text-2xl font-bold">debut</h3>
+                                <p class="text-sm text-gray-500 mt-1">(v./n.)</p>
+                            </div>
+                            <button onclick="playWord('debut', event)" class="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-100 hover:scale-110 transition-all z-10 shadow-sm border border-green-100" title="Listen">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-bold text-xl mb-2">初次登場</p>
+                            <p class="text-sm text-green-100 leading-relaxed">To perform in public for the first time.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="flip-card h-56 perspective select-none" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative">
+                            <div class="mb-2">
+                                <h3 class="text-2xl font-bold">accomplish</h3>
+                                <p class="text-sm text-gray-500 mt-1">(v.)</p>
+                            </div>
+                            <button onclick="playWord('accomplish', event)" class="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-100 hover:scale-110 transition-all z-10 shadow-sm border border-green-100" title="Listen">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-bold text-xl mb-2">完成；實現</p>
+                            <p class="text-sm text-green-100 leading-relaxed">To succeed in doing something good.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="flip-card h-56 perspective select-none" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative">
+                            <div class="mb-2">
+                                <h3 class="text-2xl font-bold">urge</h3>
+                                <p class="text-sm text-gray-500 mt-1">(v.)</p>
+                            </div>
+                            <button onclick="playWord('urge', event)" class="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-100 hover:scale-110 transition-all z-10 shadow-sm border border-green-100" title="Listen">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-bold text-xl mb-2">催促；力勸</p>
+                            <p class="text-sm text-green-100 leading-relaxed">To strongly advise someone.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="flip-card h-56 perspective select-none" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative">
+                            <div class="mb-2">
+                                <h3 class="text-2xl font-bold">aspiring</h3>
+                                <p class="text-sm text-gray-500 mt-1">(adj.)</p>
+                            </div>
+                            <button onclick="playWord('aspiring', event)" class="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-100 hover:scale-110 transition-all z-10 shadow-sm border border-green-100" title="Listen">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-bold text-xl mb-2">有抱負的</p>
+                            <p class="text-sm text-green-100 leading-relaxed">Wanting to be successful.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 7 -->
+                <div class="flip-card h-56 perspective select-none" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative">
+                            <div class="mb-2">
+                                <h3 class="text-2xl font-bold">professional</h3>
+                                <p class="text-sm text-gray-500 mt-1">(adj.)</p>
+                            </div>
+                            <button onclick="playWord('professional', event)" class="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-100 hover:scale-110 transition-all z-10 shadow-sm border border-green-100" title="Listen">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-bold text-xl mb-2">職業的</p>
+                            <p class="text-sm text-green-100 leading-relaxed">Relating to a job that requires special training.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 8 -->
+                <div class="flip-card h-56 perspective select-none" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative">
+                            <div class="mb-2">
+                                <h3 class="text-2xl font-bold">exceptional</h3>
+                                <p class="text-sm text-gray-500 mt-1">(adj.)</p>
+                            </div>
+                            <button onclick="playWord('exceptional', event)" class="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-100 hover:scale-110 transition-all z-10 shadow-sm border border-green-100" title="Listen">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-bold text-xl mb-2">卓越的</p>
+                            <p class="text-sm text-green-100 leading-relaxed">Much greater than usual, especially in skill.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 9 -->
+                <div class="flip-card h-56 perspective select-none" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative">
+                            <div class="mb-2">
+                                <h3 class="text-2xl font-bold">pave the way</h3>
+                                <p class="text-sm text-gray-500 mt-1">(phr.)</p>
+                            </div>
+                            <button onclick="playWord('pave the way', event)" class="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-100 hover:scale-110 transition-all z-10 shadow-sm border border-green-100" title="Listen">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="flip-card-back">
+                            <p class="font-bold text-xl mb-2">鋪平道路</p>
+                            <p class="text-sm text-green-100 leading-relaxed">To make it easier for something to happen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2: Listening Player -->
+        <section id="listening" class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+            <div class="bg-gray-800 text-white p-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</div>
+                    <h2 class="text-xl font-bold">Listening Section</h2>
+                </div>
+                <div id="wave-animation" class="playing-wave hidden">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+            
+            <div class="p-8 flex flex-col items-center text-center">
+                <div class="mb-6">
+                    <i class="fas fa-podcast text-6xl text-green-600 mb-4 block"></i>
+                    <p class="text-gray-600 mb-2">Listen to the news report about Ichiro Suzuki.</p>
+                    <p class="text-sm text-gray-400">Click Play to start the simulated audio.</p>
+                </div>
+
+                <div class="flex gap-4">
+                    <button onclick="playAudio()" id="playBtn" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-bold shadow-lg transform transition hover:scale-105 flex items-center gap-2">
+                        <i class="fas fa-play"></i> Play Audio
+                    </button>
+                    <button onclick="stopAudio()" id="stopBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-full font-bold shadow-md hidden">
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                </div>
+
+                <!-- Transcript Toggle -->
+                <div class="mt-8 w-full">
+                    <button onclick="toggleTranscript()" class="text-green-600 underline text-sm hover:text-green-800 mb-4">
+                        <i class="fas fa-eye"></i> Show/Hide Transcript
+                    </button>
+                    <div id="transcript" class="hidden text-left bg-gray-50 p-6 rounded-xl border border-gray-200 text-gray-700 leading-relaxed max-h-60 overflow-y-auto">
+                        <p class="mb-2"><strong class="text-green-700">Audio Script:</strong></p>
+                        <p id="script-text">
+                            Welcome to today’s sports update. We are looking at a historic moment in baseball. On July 27, Japanese baseball legend Ichiro Suzuki achieved a major milestone. He became the first Japanese player to be inducted into the Baseball Hall of Fame in Cooperstown, New York. Before coming to the US, Suzuki had nine standout seasons in Japan. He made his debut in Major League Baseball, or MLB, with the Seattle Mariners in 2001. That first year was incredible. He won both the American League MVP and the Rookie of the Year Awards. Before Ichiro, only one other player, Fred Lynn, had accomplished this feat back in 1975. Suzuki played in the MLB for 19 years. During his career, he played for three different teams and collected a total of 3,089 hits. He was famous for his speed, unique hitting style, and defense, earning him 10 All-Star selections and 10 Gold Glove Awards. His success opened the door for other Asian players, such as Shohei Ohtani, to join the major leagues. In his speech at the ceremony, Suzuki urged aspiring athletes to be realistic about their future. He said, 'I encourage young players to dream big, but you must understand the difference between a dream and a goal.' He emphasized that to turn a dream into a goal, you must be honest about the work required to achieve it.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 3: Comprehension Quiz -->
+        <section id="quiz">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">3</div>
+                <h2 class="text-2xl font-bold text-gray-800">Comprehension Check</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Question 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500">
+                    <p class="font-bold text-lg mb-3">1. What is the main purpose of this talk?</p>
+                    <div class="space-y-2 text-gray-700">
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q1" value="wrong" class="accent-green-600"> To explain the rules of baseball in Japan.
+                        </label>
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q1" value="wrong" class="accent-green-600"> To announce Shohei Ohtani's new contract.
+                        </label>
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q1" value="correct" class="accent-green-600"> To report on Ichiro Suzuki entering the Hall of Fame.
+                        </label>
+                    </div>
+                    <div class="feedback hidden mt-2 text-sm font-bold"></div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500">
+                    <p class="font-bold text-lg mb-3">2. What made Ichiro’s 2001 season so special?</p>
+                    <div class="space-y-2 text-gray-700">
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q2" value="wrong" class="accent-green-600"> He hit over 4,000 home runs.
+                        </label>
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q2" value="correct" class="accent-green-600"> He won both the MVP and Rookie of the Year Awards.
+                        </label>
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q2" value="wrong" class="accent-green-600"> He played for three different teams.
+                        </label>
+                    </div>
+                    <div class="feedback hidden mt-2 text-sm font-bold"></div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500">
+                    <p class="font-bold text-lg mb-3">3. How did Ichiro influence other Asian players?</p>
+                    <div class="space-y-2 text-gray-700">
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q3" value="wrong" class="accent-green-600"> He taught them English.
+                        </label>
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q3" value="correct" class="accent-green-600"> His success paved the way for them to join MLB.
+                        </label>
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q3" value="wrong" class="accent-green-600"> He became their coach.
+                        </label>
+                    </div>
+                    <div class="feedback hidden mt-2 text-sm font-bold"></div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500">
+                    <p class="font-bold text-lg mb-3">4. What advice did Ichiro give to young athletes?</p>
+                    <div class="space-y-2 text-gray-700">
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q4" value="wrong" class="accent-green-600"> Stop dreaming and find a job.
+                        </label>
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q4" value="correct" class="accent-green-600"> Understand the difference between a dream and a goal.
+                        </label>
+                        <label class="flex items-center gap-2 p-2 hover:bg-green-50 rounded cursor-pointer">
+                            <input type="radio" name="q4" value="wrong" class="accent-green-600"> Play in Japan first.
+                        </label>
+                    </div>
+                    <div class="feedback hidden mt-2 text-sm font-bold"></div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="checkQuiz()" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full font-bold shadow-lg transform transition hover:scale-105">
+                        <i class="fas fa-check-circle"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 4: Dictation -->
+        <section id="dictation" class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">4</div>
+                <h2 class="text-2xl font-bold text-gray-800">Fill in the Blanks</h2>
+            </div>
+            
+            <div class="bg-emerald-50 p-6 md:p-8 rounded-2xl border-2 border-dashed border-green-300 relative">
+                <!-- Audio Controls for this section -->
+                <div class="absolute top-4 right-4">
+                    <button onclick="playDictationAudio()" class="bg-white text-green-600 hover:bg-green-100 border border-green-200 p-2 rounded-full shadow-sm transition" title="Listen to this section">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+
+                <p class="text-lg leading-relaxed text-gray-800 pt-6 md:pt-2">
+                    "I 
+                    <input type="text" id="g1" class="border-b-2 border-gray-400 bg-transparent text-center w-32 focus:border-green-600 focus:outline-none font-bold text-green-800 transition-colors" placeholder="(1)"> 
+                    young players to dream big, but also to understand the 
+                    <input type="text" id="g2" class="border-b-2 border-gray-400 bg-transparent text-center w-32 focus:border-green-600 focus:outline-none font-bold text-green-800 transition-colors" placeholder="(2)"> 
+                    between a dream and a goal. In order to 
+                    <input type="text" id="g3" class="border-b-2 border-gray-400 bg-transparent text-center w-24 focus:border-green-600 focus:outline-none font-bold text-green-800 transition-colors" placeholder="(3)"> 
+                    your dream your goal, you must be honest in thinking about what is important to 
+                    <input type="text" id="g4" class="border-b-2 border-gray-400 bg-transparent text-center w-32 focus:border-green-600 focus:outline-none font-bold text-green-800 transition-colors" placeholder="(4)"> 
+                    it."
+                </p>
+                
+                <div class="text-center mt-8 flex flex-col items-center gap-4">
+                    <div class="flex gap-4">
+                        <button onclick="checkDictation()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-2 rounded-lg font-bold shadow transform active:scale-95 transition">
+                            Verify Words
+                        </button>
+                        <button onclick="hintDictation()" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-700 px-4 py-2 rounded-lg font-bold shadow text-sm flex items-center gap-2 transition">
+                            <i class="fas fa-lightbulb text-yellow-500"></i> Show Hint
+                        </button>
+                    </div>
+                    
+                    <!-- Feedback Areas -->
+                    <div id="hint-text" class="hidden text-gray-500 text-sm font-mono bg-white px-4 py-2 rounded border border-gray-200"></div>
+                    <div id="dictation-feedback" class="hidden font-bold text-lg"></div>
+
+                    <!-- Word Meanings Section (Initially Hidden) -->
+                    <div id="word-meanings" class="hidden mt-4 w-full max-w-lg bg-white/90 p-5 rounded-xl border-l-4 border-green-500 shadow-sm text-left transition-all duration-500">
+                        <h4 class="font-bold text-green-800 mb-3 border-b border-gray-100 pb-2">
+                            <i class="fas fa-book-reader mr-2"></i>單字解析 (Word Meanings)
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">1</span>
+                                <span class="font-bold text-gray-700">encourage:</span> 
+                                <span class="text-gray-600">鼓勵</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">2</span>
+                                <span class="font-bold text-gray-700">difference:</span> 
+                                <span class="text-gray-600">差異、區別</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">3</span>
+                                <span class="font-bold text-gray-700">make:</span> 
+                                <span class="text-gray-600">使...成為</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">4</span>
+                                <span class="font-bold text-gray-700">achieve:</span> 
+                                <span class="text-gray-600">達成、實現</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-6 text-center mt-12">
+        <p>&copy; 2025 English Listening Lab. Created with AI.</p>
+        <p class="text-sm mt-1">Images and audio are simulated for educational purposes.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Audio Logic (Text to Speech) ---
+        let synth = window.speechSynthesis;
+        let utterance = null;
+        let isPlaying = false;
+
+        function playAudio() {
+            if (isPlaying) stopAudio(); // Reset if already playing
+
+            const text = document.getElementById('script-text').innerText;
+            speakText(text, true);
+        }
+
+        function playDictationAudio() {
+            if (isPlaying) stopAudio(); // Reset if already playing
+
+            // Specific text for the dictation part
+            const text = "I encourage young players to dream big, but also to understand the difference between a dream and a goal. In order to make your dream your goal, you must be honest in thinking about what is important to achieve it.";
+            speakText(text, false);
+        }
+
+        function speakText(text, isMainPlayer) {
+            utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+
+            utterance.onstart = function() {
+                isPlaying = true;
+                if (isMainPlayer) {
+                    document.getElementById('playBtn').classList.add('hidden');
+                    document.getElementById('stopBtn').classList.remove('hidden');
+                    document.getElementById('wave-animation').classList.remove('hidden');
+                }
+            };
+
+            utterance.onend = function() {
+                resetAudioUI();
+            };
+
+            synth.speak(utterance);
+        }
+        
+        // Single word playback (Vocabulary Section)
+        function playWord(text, event) {
+            if (event) {
+                event.stopPropagation(); // Prevents the card from flipping
+            }
+            const wordUtterance = new SpeechSynthesisUtterance(text);
+            wordUtterance.lang = 'en-US';
+            wordUtterance.rate = 1; // Normal speed for single words
+            synth.speak(wordUtterance);
+        }
+
+        function stopAudio() {
+            synth.cancel();
+            resetAudioUI();
+        }
+
+        function resetAudioUI() {
+            isPlaying = false;
+            // Reset Main Player UI
+            document.getElementById('playBtn').classList.remove('hidden');
+            document.getElementById('stopBtn').classList.add('hidden');
+            document.getElementById('wave-animation').classList.add('hidden');
+        }
+
+        function toggleTranscript() {
+            const t = document.getElementById('transcript');
+            t.classList.toggle('hidden');
+        }
+
+        // --- Quiz Logic ---
+        function checkQuiz() {
+            let score = 0;
+            const answers = {
+                q1: "correct",
+                q2: "correct",
+                q3: "correct",
+                q4: "correct"
+            };
+
+            for (let q in answers) {
+                const options = document.getElementsByName(q);
+                let selected = null;
+                const feedbackDiv = options[0].parentElement.parentElement.parentElement.querySelector('.feedback');
+                
+                // Clear previous feedback
+                feedbackDiv.classList.add('hidden');
+                feedbackDiv.classList.remove('text-green-600', 'text-red-500');
+
+                // Find selected
+                for(let opt of options) {
+                    if (opt.checked) selected = opt.value;
+                }
+
+                // Check logic
+                if (selected === answers[q]) {
+                    score++;
+                    feedbackDiv.innerText = "Correct! Great job.";
+                    feedbackDiv.classList.add('text-green-600');
+                    feedbackDiv.classList.remove('hidden');
+                    feedbackDiv.parentElement.classList.add('bg-green-50');
+                } else if (selected) {
+                    feedbackDiv.innerText = "Incorrect. Try again!";
+                    feedbackDiv.classList.add('text-red-500');
+                    feedbackDiv.classList.remove('hidden');
+                } else {
+                    feedbackDiv.innerText = "Please select an answer.";
+                    feedbackDiv.classList.add('text-orange-500');
+                    feedbackDiv.classList.remove('hidden');
+                }
+            }
+
+            if (score === 4) {
+                // Celebration for perfect score could go here
+                alert("Perfect Score on the Quiz! ⚾️ Home Run!");
+            }
+        }
+
+        // --- Dictation Logic ---
+        function checkDictation() {
+            const answers = ['encourage', 'difference', 'make', 'achieve'];
+            let correctCount = 0;
+            const inputs = ['g1', 'g2', 'g3', 'g4'];
+
+            inputs.forEach((id, index) => {
+                const el = document.getElementById(id);
+                const val = el.value.trim().toLowerCase();
+                if (val === answers[index]) {
+                    el.classList.add('border-green-600', 'text-green-700');
+                    el.classList.remove('border-red-500', 'text-red-600');
+                    correctCount++;
+                } else {
+                    el.classList.add('border-red-500', 'text-red-600');
+                    el.classList.remove('border-green-600', 'text-green-700');
+                }
+            });
+
+            const fb = document.getElementById('dictation-feedback');
+            fb.classList.remove('hidden');
+            
+            // Show word meanings regardless of score so they can learn
+            const meanings = document.getElementById('word-meanings');
+            meanings.classList.remove('hidden');
+
+            if (correctCount === 4) {
+                fb.innerText = "All Correct! You are a Hall of Famer! 🏆";
+                fb.className = "mt-2 text-center font-bold text-lg text-green-600 correct-anim";
+            } else {
+                fb.innerText = `You got ${correctCount}/4 correct. Keep trying!`;
+                fb.className = "mt-2 text-center font-bold text-lg text-orange-600";
+            }
+        }
+
+        function hintDictation() {
+            const hintBox = document.getElementById('hint-text');
+            // Hints based on the new words: encourage, difference, make, achieve
+            hintBox.innerHTML = `
+                <span class="mr-3">1. e________</span> 
+                <span class="mr-3">2. d_________</span> 
+                <span class="mr-3">3. m___</span> 
+                <span>4. a______</span>
+            `;
+            hintBox.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
